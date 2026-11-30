@@ -34,7 +34,7 @@ const register = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role
+      role: role || 'applicant'
     });
 
     res.status(201).json({
@@ -126,6 +126,8 @@ const login = async (req, res) => {
   }
 };
 
+
+
 // Update logged-in user's profile
 const updateProfile = async (req, res) => {
   try {
@@ -188,5 +190,7 @@ const updateProfile = async (req, res) => {
     });
   }
 };
+
+
 
 module.exports = { register, login, updateProfile };
